@@ -1,0 +1,11 @@
+{
+  "ext": "js,mjs,cjs",
+  "ignore": [
+    "db/memoryDb.json",
+    "server/db/memoryDb.json",
+    "uploads/**",
+    "**/uploads/**",
+    "**/*.txt",
+    "**/*.log"
+  ]
+}

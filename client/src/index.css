@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gradient-brand: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+  --gradient-dark: linear-gradient(180deg, #070b16 0%, #0f1729 50%, #0d1424 100%);
+  --gradient-card: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(30, 27, 75, 0.4) 100%);
+  --glass-bg: rgba(10, 16, 30, 0.7);
+  --glass-border: rgba(99, 102, 241, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  /* Prevent horizontal scroll at any breakpoint */
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--gradient-dark);
+  color: #e2e8f0;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 14px; /* Minimum 14px body text */
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #070b16; }
+::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+/* ── Safe-area bottom padding for notched phones ────────────────── */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ── Design system components ───────────────────────────────────── */
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(99, 102, 241, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s ease;
+  }
+
+  .glass-card:hover {
+    border-color: rgba(99, 102, 241, 0.22);
+    box-shadow: 0 8px 40px rgba(99, 102, 241, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    @apply px-5 py-3 rounded-xl font-semibold text-white transition-all duration-200;
+    background: var(--gradient-brand);
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+    min-height: 44px;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .input-field {
+    @apply w-full px-4 rounded-xl text-white placeholder-slate-500
+           transition-all duration-200 outline-none;
+    background: rgba(7, 11, 22, 0.85);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    min-height: 48px;  /* Touch-friendly */
+    font-size: 15px;
+  }
+
+  .input-field:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+
+  .input-field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ── Animations ─────────────────────────────────────────────────── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96);  }
+  to   { opacity: 1; transform: scale(1);     }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(99, 102, 241, 0.4); }
+  50%       { box-shadow: 0 0 24px rgba(99, 102, 241, 0.7); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.animate-fade-in  { animation: fade-in  0.35s ease-out both; }
+.animate-scale-in { animation: scale-in 0.3s  ease-out both; }
+.animate-glow     { animation: glow-pulse 2.5s ease-in-out infinite; }
+.animate-slide-up { animation: slide-up  0.4s ease-out both; }
+
+/* Transition for toast */
+.duration-400 { transition-duration: 400ms; }
