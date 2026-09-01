@@ -1,13 +1,7 @@
 import React from 'react';
 import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from 'recharts';
 import { formatINR } from '../utils/format';
-
-const COLORS = {
-  equity: '#6366f1', // Indigo
-  debt: '#14b8a6',   // Teal
-  hybrid: '#f59e0b', // Amber
-  other: '#64748b',  // Slate
-};
+import useThemeStore from '../store/themeStore';
 
 const SCHEME_LABELS = {
   equity: 'Equity',
@@ -17,6 +11,22 @@ const SCHEME_LABELS = {
 };
 
 export default function AllocationChart({ data = [], totalMarketValue = 0 }) {
+  const theme = useThemeStore((s) => s.theme);
+
+  const colors = theme === 'binance'
+    ? {
+        equity: '#fcd535', // Binance Yellow
+        debt: '#2dbdb6',   // Accent Turquoise
+        hybrid: '#0ecb81', // Trading Green
+        other: '#707a8a',  // Muted Gray
+      }
+    : {
+        equity: '#6366f1',
+        debt: '#14b8a6',
+        hybrid: '#f59e0b',
+        other: '#64748b',
+      };
+
   // Map and filter for the chart (only show positive values in pie sectors)
   const chartData = data
     .map((item) => ({
@@ -36,7 +46,7 @@ export default function AllocationChart({ data = [], totalMarketValue = 0 }) {
       return (
         <div className="glass px-4 py-3 rounded-xl border border-white/10 shadow-2xl text-sm font-sans animate-scale-in">
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: COLORS[type] || COLORS.other }} />
+            <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: colors[type] || colors.other }} />
             <span className="font-semibold text-white">{name}</span>
           </div>
           <p className="text-slate-200 font-bold">{formatINR(value)}</p>
@@ -68,7 +78,7 @@ export default function AllocationChart({ data = [], totalMarketValue = 0 }) {
                 {chartData.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}
-                    fill={COLORS[entry.type] || COLORS.other}
+                    fill={colors[entry.type] || colors.other}
                     stroke="rgba(15, 23, 42, 0.8)"
                     strokeWidth={2.5}
                   />
@@ -106,7 +116,7 @@ export default function AllocationChart({ data = [], totalMarketValue = 0 }) {
               <div className="flex items-center gap-3">
                 <div
                   className="w-3 h-3 rounded-full shrink-0 shadow-md"
-                  style={{ backgroundColor: COLORS[type] || COLORS.other }}
+                  style={{ backgroundColor: colors[type] || colors.other }}
                 />
                 <div>
                   <p className="text-xs sm:text-sm font-semibold text-white leading-tight">{label}</p>

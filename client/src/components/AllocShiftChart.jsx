@@ -7,16 +7,17 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  Legend,
 } from 'recharts';
 import { formatINR } from '../utils/format';
-
-const COLORS = {
-  previous: '#64748b', // Slate — muted
-  current: '#6366f1',  // Indigo — vibrant
-};
+import useThemeStore from '../store/themeStore';
 
 export default function AllocShiftChart({ data = [] }) {
+  const theme = useThemeStore((s) => s.theme);
+
+  const colors = theme === 'binance'
+    ? { previous: '#707a8a', current: '#fcd535' }
+    : { previous: '#64748b', current: '#6366f1' };
+
   // Transform schemeTypeChanges into Recharts format
   const chartData = data.map((item) => ({
     type: (item.type || '').charAt(0).toUpperCase() + (item.type || '').slice(1),
@@ -40,12 +41,12 @@ export default function AllocShiftChart({ data = [] }) {
           <p className="font-bold text-white mb-2">{label}</p>
           <div className="space-y-1.5">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: COLORS.previous }} />
+              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: colors.previous }} />
               <span className="text-slate-400">Previous:</span>
               <span className="text-slate-200 font-semibold">{formatINR(prevVal)}</span>
             </div>
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: COLORS.current }} />
+              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: colors.current }} />
               <span className="text-slate-400">Current:</span>
               <span className="text-white font-semibold">{formatINR(currVal)}</span>
             </div>
@@ -65,11 +66,11 @@ export default function AllocShiftChart({ data = [] }) {
   const renderLegend = () => (
     <div className="flex justify-center gap-6 mt-4 text-xs font-sans">
       <div className="flex items-center gap-1.5">
-        <span className="w-3 h-3 rounded-sm" style={{ backgroundColor: COLORS.previous }} />
+        <span className="w-3 h-3 rounded-sm" style={{ backgroundColor: colors.previous }} />
         <span className="text-slate-400 font-medium">Previous Period</span>
       </div>
       <div className="flex items-center gap-1.5">
-        <span className="w-3 h-3 rounded-sm" style={{ backgroundColor: COLORS.current }} />
+        <span className="w-3 h-3 rounded-sm" style={{ backgroundColor: colors.current }} />
         <span className="text-white font-medium">Current Period</span>
       </div>
     </div>
@@ -112,13 +113,13 @@ export default function AllocShiftChart({ data = [] }) {
           <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(99, 102, 241, 0.04)' }} />
           <Bar
             dataKey="Previous"
-            fill={COLORS.previous}
+            fill={colors.previous}
             radius={[6, 6, 0, 0]}
             maxBarSize={42}
           />
           <Bar
             dataKey="Current"
-            fill={COLORS.current}
+            fill={colors.current}
             radius={[6, 6, 0, 0]}
             maxBarSize={42}
           />

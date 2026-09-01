@@ -23,7 +23,7 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#070b16] text-slate-100 flex flex-col items-center justify-center p-4 text-center font-sans">
+        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center p-4 text-center font-sans">
           <div className="glass-card max-w-md w-full p-6 md:p-8 flex flex-col items-center border border-red-500/10">
             <div className="p-4 rounded-full bg-red-500/10 border border-red-500/20 text-red-400 mb-6 animate-pulse">
               <ShieldAlert className="w-12 h-12" />

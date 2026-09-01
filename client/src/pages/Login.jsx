@@ -31,7 +31,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full relative flex items-center justify-center p-4 overflow-hidden bg-[#0a0f1d]">
+    <div className="min-h-screen w-full relative flex items-center justify-center p-4 overflow-hidden bg-slate-950">
       {/* Dynamic Background Blobs */}
       <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-600/10 blur-[120px] pointer-events-none animate-pulse" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-violet-600/10 blur-[120px] pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
@@ -40,7 +40,7 @@ export default function Login() {
         {/* Brand Header */}
         <div className="flex flex-col items-center mb-8">
           <div className="h-12 w-12 rounded-2xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 mb-3 animate-glow">
-            <TrendingUp className="h-6 w-6 text-white" />
+            <TrendingUp className="h-6 w-6 text-[var(--logo-icon-color)]" />
           </div>
           <h1 className="font-display text-3xl font-extrabold tracking-tight text-white">
             Folio<span className="text-indigo-400">Lens</span>

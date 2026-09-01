@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -11,6 +11,89 @@
   --glass-bg: rgba(10, 16, 30, 0.7);
   --glass-border: rgba(99, 102, 241, 0.15);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-card-border: rgba(99, 102, 241, 0.1);
+  --glass-card-border-hover: rgba(99, 102, 241, 0.22);
+  --glass-card-shadow-hover: 0 8px 40px rgba(99, 102, 241, 0.12);
+  --glass-card-transform-hover: translateY(-2px);
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-btn-text: #ffffff;
+  --btn-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+  --btn-shadow-hover: 0 8px 28px rgba(99, 102, 241, 0.55);
+  --logo-icon-color: #ffffff;
+}
+
+/* Binance Theme Design Tokens */
+.binance {
+  --gradient-brand: #fcd535;
+  --gradient-dark: #0b0e11;
+  --gradient-card: #1e2329;
+  --glass-bg: #1e2329;
+  --glass-border: #2b3139;
+  --glass-shadow: none;
+  --glass-card-border: #2b3139;
+  --glass-card-border-hover: #fcd535;
+  --glass-card-shadow-hover: none;
+  --glass-card-transform-hover: none;
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-btn-text: #181a20;
+  --btn-shadow: none;
+  --btn-shadow-hover: none;
+  --logo-icon-color: #181a20;
+
+  /* Input fields override */
+  --input-bg: #1e2329;
+  --input-border: #2b3139;
+  --input-focus-border: #fcd535;
+  --input-focus-ring: rgba(252, 213, 53, 0.15);
+
+  /* Indigo mapping (to Binance Yellow / Gold) */
+  --color-indigo-50: 252 213 53;
+  --color-indigo-100: 252 213 53;
+  --color-indigo-200: 234 236 239; /* body text color */
+  --color-indigo-300: 252 213 53;
+  --color-indigo-400: 252 213 53;
+  --color-indigo-500: 252 213 53;
+  --color-indigo-600: 252 213 53;
+  --color-indigo-700: 240 185 11;
+  --color-indigo-800: 240 185 11;
+  --color-indigo-900: 240 185 11;
+  --color-indigo-950: 58 58 31;
+
+  /* Slate mapping (to Binance Canvas & Surface tones) */
+  --color-slate-50: 255 255 255;
+  --color-slate-100: 255 255 255;
+  --color-slate-200: 234 236 239; /* body text */
+  --color-slate-300: 234 236 239; /* body text */
+  --color-slate-400: 146 154 165; /* muted strong */
+  --color-slate-500: 112 122 138; /* muted */
+  --color-slate-600: 112 122 138; /* muted */
+  --color-slate-700: 43 49 57;    /* hairline on dark / surface elevated */
+  --color-slate-800: 43 49 57;    /* surface elevated dark */
+  --color-slate-900: 30 35 41;    /* surface card dark */
+  --color-slate-950: 11 14 17;    /* canvas dark */
+
+  /* Emerald mapping (to Trading Up Green) */
+  --color-emerald-400: 14 203 129; /* trading-up */
+  --color-emerald-500: 14 203 129;
+  --color-emerald-600: 14 203 129;
+
+  /* Red mapping (to Trading Down Red) */
+  --color-red-400: 246 70 93;    /* trading-down */
+  --color-red-500: 246 70 93;
+  --color-red-600: 246 70 93;
+
+  /* Violet mapping (to Binance Yellow / Gold) */
+  --color-violet-400: 252 213 53;
+  --color-violet-500: 240 185 11;
+  --color-violet-600: 240 185 11;
 }
 
 * {
@@ -60,27 +143,28 @@ body {
     background: var(--gradient-card);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(99, 102, 241, 0.1);
+    border: 1px solid var(--glass-card-border);
     border-radius: 16px;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
     transition: all 0.25s ease;
   }
 
   .glass-card:hover {
-    border-color: rgba(99, 102, 241, 0.22);
-    box-shadow: 0 8px 40px rgba(99, 102, 241, 0.12);
-    transform: translateY(-2px);
+    border-color: var(--glass-card-border-hover);
+    box-shadow: var(--glass-card-shadow-hover);
+    transform: var(--glass-card-transform-hover);
   }
 
   .btn-primary {
-    @apply px-5 py-3 rounded-xl font-semibold text-white transition-all duration-200;
+    @apply px-5 py-3 rounded-xl font-semibold transition-all duration-200;
+    color: var(--color-btn-text);
     background: var(--gradient-brand);
-    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+    box-shadow: var(--btn-shadow);
     min-height: 44px;
   }
 
   .btn-primary:hover:not(:disabled) {
-    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.55);
+    box-shadow: var(--btn-shadow-hover);
     transform: translateY(-1px);
   }
 
@@ -91,15 +175,15 @@ body {
   .input-field {
     @apply w-full px-4 rounded-xl text-white placeholder-slate-500
            transition-all duration-200 outline-none;
-    background: rgba(7, 11, 22, 0.85);
-    border: 1px solid rgba(99, 102, 241, 0.2);
+    background: var(--input-bg, rgba(7, 11, 22, 0.85));
+    border: 1px solid var(--input-border, rgba(99, 102, 241, 0.2));
     min-height: 48px;  /* Touch-friendly */
     font-size: 15px;
   }
 
   .input-field:focus {
-    border-color: #6366f1;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    border-color: var(--input-focus-border, #6366f1);
+    box-shadow: 0 0 0 3px var(--input-focus-ring, rgba(99, 102, 241, 0.15));
   }
 
   .input-field:disabled {
